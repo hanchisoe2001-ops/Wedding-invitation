@@ -1,133 +1,181 @@
-// =========================
- // WEDDING INVITATION SETTINGS
- // Update these values before publishing.
- // =========================
-const WEDDING_DATE = "2030-05-08T10:00:00+06:30";
-const RSVP_WHATSAPP_NUMBER = "959123456789"; // Replace with your WhatsApp number, country code included, no + sign.
-const GOOGLE_MAPS_QUERY = "Tachileik, Myanmar"; // Replace with your exact wedding venue.
+// ================================
+// WEDDING SETTINGS
+// ================================
 
-const audio = document.getElementById("weddingAudio");
-const musicToggle = document.getElementById("musicToggle");
-const musicLabel = document.getElementById("musicLabel");
+const WEDDING_DATE = "2030-05-08T10:00:00+06:30";
+
+// IMPORTANT: Replace this with your WhatsApp number.
+// Example: Myanmar number 09xxxxxxxxx -> 959xxxxxxxxx
+const RSVP_WHATSAPP_NUMBER = "959123456789";
+
+
+// ================================
+// PAGE LOADER
+// ================================
 
 window.addEventListener("load", () => {
-  window.setTimeout(() => document.getElementById("pageLoader")?.classList.add("loaded"), 450);
+  setTimeout(() => {
+    document.getElementById("loader").classList.add("hide");
+  }, 700);
 });
 
-// Countdown
-const targetTime = new Date(WEDDING_DATE).getTime();
-const countdownIds = ["days", "hours", "minutes", "seconds"];
+
+// ================================
+// COUNTDOWN
+// ================================
 
 function updateCountdown() {
-  const now = Date.now();
-  const remaining = targetTime - now;
-  const countdown = document.getElementById("countdown");
+  const weddingDate = new Date(WEDDING_DATE).getTime();
+  const now = new Date().getTime();
+  const distance = weddingDate - now;
 
-  if (Number.isNaN(targetTime)) {
-    countdown.innerHTML = "<p>Please set a valid wedding date.</p>";
-    return;
-  }
-  if (remaining <= 0) {
-    countdown.innerHTML = '<p class="countdown-message">Today is the day! With love, Yaw Han & Ei Ei Win.</p>';
+  if (distance <= 0) {
+    document.getElementById("countdown").innerHTML =
+      "<h3>THE BIG DAY IS HERE!</h3>";
     return;
   }
 
-  const values = [
-    Math.floor(remaining / 86400000),
-    Math.floor((remaining % 86400000) / 3600000),
-    Math.floor((remaining % 3600000) / 60000),
-    Math.floor((remaining % 60000) / 1000)
-  ];
-  values.forEach((value, index) => {
-    const element = document.getElementById(countdownIds[index]);
-    if (element) element.textContent = index === 0 ? String(value).padStart(3, "0") : String(value).padStart(2, "0");
-  });
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((distance / (1000 * 60)) % 60);
+  const seconds = Math.floor((distance / 1000) % 60);
+
+  document.getElementById("days").textContent = days;
+  document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+  document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+  document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
 }
-updateCountdown();
-window.setInterval(updateCountdown, 1000);
 
-// Background music. Browsers require a visitor's tap before audio can play.
-musicToggle.addEventListener("click", async () => {
-  if (audio.paused) {
-    try {
-      await audio.play();
-      musicToggle.classList.add("playing");
-      musicLabel.textContent = "Pause Music";
-      musicToggle.setAttribute("aria-label", "Pause background music");
-    } catch (error) {
-      alert("Please add your music file at assets/wedding-music.mp3, then try again.");
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+
+// ================================
+// BACKGROUND MUSIC
+// ================================
+
+const music = document.getElementById("weddingMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+musicBtn.addEventListener("click", async () => {
+  try {
+    if (music.paused) {
+      await music.play();
+      musicBtn.innerHTML = "♫ <span>PAUSE MUSIC</span>";
+    } else {
+      music.pause();
+      musicBtn.innerHTML = "♫ <span>PLAY MUSIC</span>";
     }
-  } else {
-    audio.pause();
-    musicToggle.classList.remove("playing");
-    musicLabel.textContent = "Play Music";
-    musicToggle.setAttribute("aria-label", "Play background music");
+  } catch (error) {
+    alert("Music could not be played. Please check your music file.");
   }
 });
 
-// RSVP opens a pre-filled WhatsApp message.
-document.getElementById("rsvpForm").addEventListener("submit", (event) => {
+
+// ================================
+// GALLERY IMAGE ERROR HANDLING
+// ================================
+
+const galleryItems = [...document.querySelectorAll(".gallery-item")];
+
+galleryItems.forEach((item) => {
+  const img = item.querySelector("img");
+
+  img.addEventListener("error", () => {
+    img.alt = "Image unavailable - please check the image URL";
+    item.classList.add("image-error");
+    item.setAttribute("title", "Image not found. Check the GitHub file name.");
+  });
+});
+
+
+// ================================
+// IMAGE LIGHTBOX
+// ================================
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+const closeBtn = document.getElementById("lightboxClose");
+const prevBtn = document.getElementById("lightboxPrev");
+const nextBtn = document.getElementById("lightboxNext");
+
+let currentImageIndex = 0;
+
+function showImage(index) {
+  currentImageIndex = (index + galleryItems.length) % galleryItems.length;
+
+  const imageUrl = galleryItems[currentImageIndex].dataset.full;
+  lightboxImage.src = imageUrl;
+
+  lightbox.classList.add("open");
+  lightbox.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closeLightbox() {
+  lightbox.classList.remove("open");
+  lightbox.setAttribute("aria-hidden", "true");
+  lightboxImage.src = "";
+  document.body.style.overflow = "";
+}
+
+galleryItems.forEach((item, index) => {
+  item.addEventListener("click", () => showImage(index));
+});
+
+closeBtn.addEventListener("click", closeLightbox);
+
+prevBtn.addEventListener("click", () => {
+  showImage(currentImageIndex - 1);
+});
+
+nextBtn.addEventListener("click", () => {
+  showImage(currentImageIndex + 1);
+});
+
+lightbox.addEventListener("click", (event) => {
+  if (event.target === lightbox) closeLightbox();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (!lightbox.classList.contains("open")) return;
+
+  if (event.key === "Escape") closeLightbox();
+  if (event.key === "ArrowLeft") showImage(currentImageIndex - 1);
+  if (event.key === "ArrowRight") showImage(currentImageIndex + 1);
+});
+
+
+// ================================
+// RSVP WHATSAPP
+// ================================
+
+const rsvpForm = document.getElementById("rsvpForm");
+
+rsvpForm.addEventListener("submit", (event) => {
   event.preventDefault();
+
+  if (RSVP_WHATSAPP_NUMBER === "959123456789") {
+    alert("Please update the WhatsApp number in script.js first.");
+    return;
+  }
+
   const name = document.getElementById("guestName").value.trim();
   const guests = document.getElementById("guestCount").value;
   const attendance = document.getElementById("attendance").value;
-  const message = document.getElementById("guestMessage").value.trim();
 
-  if (!name) {
-    document.getElementById("guestName").focus();
-    return;
-  }
+  const message =
+`Wedding RSVP 💍
 
-  const text = [
-    "Wedding RSVP — Mg Yaw Han & Ma Ei Ei Win",
-    `Name: ${name}`,
-    `Guests: ${guests}`,
-    `Response: ${attendance}`,
-    message ? `Message: ${message}` : ""
-  ].filter(Boolean).join("\n");
+Name: ${name}
+Number of Guests: ${guests}
+Attendance: ${attendance}
 
-  if (!RSVP_WHATSAPP_NUMBER || RSVP_WHATSAPP_NUMBER === "959123456789") {
-    alert("Please update RSVP_WHATSAPP_NUMBER in script.js with your WhatsApp number before using RSVP.");
-    return;
-  }
-  const url = `https://wa.me/${RSVP_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-  window.open(url, "_blank", "noopener,noreferrer");
-});
+Wedding of Mg Yaw Han & Ma Ei Ei Win
+Date: 8 May 2030`;
 
-// Google Maps venue link.
-document.getElementById("mapLink").href =
-  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(GOOGLE_MAPS_QUERY)}`;
+  const whatsappURL =
+    `https://wa.me/${RSVP_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
-// Scroll reveal animations.
-const revealObserver = new IntersectionObserver((entries, observer) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
-document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
-
-// Gallery lightbox.
-const lightbox = document.getElementById("lightbox");
-const lightboxImage = document.getElementById("lightboxImage");
-const closeLightbox = () => {
-  lightbox.classList.remove("open");
-  document.body.classList.remove("no-scroll");
-  lightboxImage.src = "";
-};
-document.querySelectorAll(".gallery-item").forEach(item => {
-  item.addEventListener("click", () => {
-    lightboxImage.src = item.dataset.full;
-    lightbox.classList.add("open");
-    document.body.classList.add("no-scroll");
-  });
-});
-document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
-lightbox.addEventListener("click", event => {
-  if (event.target === lightbox) closeLightbox();
-});
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") closeLightbox();
+  window.open(whatsappURL, "_blank");
 });
