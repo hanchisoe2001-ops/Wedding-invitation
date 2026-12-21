@@ -1,43 +1,183 @@
-<section class="gallery-section section-pad" id="gallery">
-  <div class="section-kicker reveal">MOMENTS TO REMEMBER</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100d0a">
+  <title>Yaw Han & Ei Ei Win | Wedding Invitation</title>
+  <meta name="description" content="You are warmly invited to celebrate the wedding of Mg Yaw Han and Ma Ei Ei Win.">
 
-  <h2 class="section-title reveal">
-    A glimpse of <i>our love</i>
-  </h2>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+Myanmar:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <p class="gallery-hint reveal">
-    Our beautiful memories together.
-  </p>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-  <div class="gallery-grid">
-
-    <button class="gallery-item tall reveal"
-      data-full="https://hanchisoe2001-ops.github.io/Wedding-invitation/assets/gallery/wedding-Photo-1.jpg">
-      <img src="https://hanchisoe2001-ops.github.io/Wedding-invitation/assets/gallery/wedding-Photo-1.jpg"
-        alt="Wedding Photo 1" loading="lazy">
-      <span>01</span>
-    </button>
-
-    <button class="gallery-item reveal"
-      data-full="https://hanchisoe2001-ops.github.io/Wedding-invitation/assets/gallery/wedding-Photo-2.jpg">
-      <img src="https://hanchisoe2001-ops.github.io/Wedding-invitation/assets/gallery/wedding-Photo-2.jpg"
-        alt="Wedding Photo 2" loading="lazy">
-      <span>02</span>
-    </button>
-
-    <button class="gallery-item reveal"
-      data-full="https://hanchisoe2001-ops.github.io/Wedding-invitation/assets/gallery/wedding-Photo-3.jpg">
-      <img src="https://hanchisoe2001-ops.github.io/Wedding-invitation/assets/gallery/wedding-Photo-3.jpg"
-        alt="Wedding Photo 3" loading="lazy">
-      <span>03</span>
-    </button>
-
-    <button class="gallery-item reveal"
-      data-full="https://hanchisoe2001-ops.github.io/Wedding-invitation/assets/gallery/wedding-Photo-4.jpg">
-      <img src="https://hanchisoe2001-ops.github.io/Wedding-invitation/assets/gallery/wedding-Photo-4.jpg"
-        alt="Wedding Photo 4" loading="lazy">
-      <span>04</span>
-    </button>
-
+  <div class="loader" id="loader">
+    <div class="loader-text">Y <span>&</span> E</div>
+    <p>LOADING OUR LOVE STORY</p>
   </div>
-</section>
+
+  <header class="topbar">
+    <a href="#home" class="brand">Y <span>&</span> E</a>
+    <nav>
+      <a href="#home">HOME</a>
+      <a href="#story">OUR STORY</a>
+      <a href="#details">DETAILS</a>
+      <a href="#gallery">GALLERY</a>
+      <a href="#rsvp">RSVP</a>
+    </nav>
+    <button class="music-btn" id="musicBtn" aria-label="Play music">♫ <span>PLAY MUSIC</span></button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="eyebrow">TOGETHER WITH THEIR FAMILIES</p>
+        <p class="hero-small">WE INVITE YOU TO CELEBRATE THE WEDDING OF</p>
+        <h1>Yaw Han <i>&</i><br>Ei Ei Win</h1>
+        <div class="gold-line"></div>
+        <p class="hero-date">08 · 05 · 2030</p>
+        <p class="hero-location">TACHILEIK · MYANMAR</p>
+        <a class="gold-button" href="#details">EXPLORE INVITATION</a>
+      </div>
+      <div class="hero-bottom">A BEAUTIFUL BEGINNING</div>
+    </section>
+
+    <section class="intro section" id="story">
+      <p class="eyebrow">TWO HEARTS, ONE LOVE</p>
+      <h2>Our forever <i>begins here.</i></h2>
+      <p class="intro-text">
+        With love in our hearts and joy in our souls, we are beginning a new chapter together.
+        We would be honored to have you join us as we celebrate this special day.
+      </p>
+      <p class="burmese">
+        ချစ်ခြင်းမေတ္တာတွေနဲ့အတူ ဘဝရဲ့ခရီးလမ်းသစ်ကို စတင်လျှောက်လှမ်းမယ့်
+        ကျွန်တော်တို့ရဲ့ အမှတ်တရနေ့လေးမှာ အတူတကွ ပါဝင်ဆင်နွှဲပေးဖို့
+        လေးစားစွာ ဖိတ်ကြားအပ်ပါတယ်။
+      </p>
+      <div class="initials">Y <span>&</span> E</div>
+    </section>
+
+    <section class="countdown-section section">
+      <p class="eyebrow">SAVE THE DATE</p>
+      <h2>Counting down to <i>our big day</i></h2>
+      <div class="countdown" id="countdown">
+        <div><strong id="days">000</strong><span>DAYS</span></div>
+        <div><strong id="hours">00</strong><span>HOURS</span></div>
+        <div><strong id="minutes">00</strong><span>MINUTES</span></div>
+        <div><strong id="seconds">00</strong><span>SECONDS</span></div>
+      </div>
+      <p class="countdown-date">WEDNESDAY · MAY 08 · 2030</p>
+    </section>
+
+    <section class="details section" id="details">
+      <p class="eyebrow">THE CELEBRATION</p>
+      <h2>Wedding <i>details</i></h2>
+
+      <div class="detail-grid">
+        <article class="detail-card">
+          <div class="detail-icon">✧</div>
+          <h3>THE DATE</h3>
+          <p>Wednesday</p>
+          <strong>May 08, 2030</strong>
+        </article>
+
+        <article class="detail-card">
+          <div class="detail-icon">◷</div>
+          <h3>THE TIME</h3>
+          <p>Wedding Ceremony</p>
+          <strong>To Be Announced</strong>
+        </article>
+
+        <article class="detail-card">
+          <div class="detail-icon">⌖</div>
+          <h3>THE VENUE</h3>
+          <p>Wedding Celebration</p>
+          <strong>Tachileik, Myanmar</strong>
+          <a class="text-link" id="mapLink" href="https://www.google.com/maps/search/?api=1&query=Tachileik%2C+Myanmar" target="_blank" rel="noopener">VIEW LOCATION ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="gallery-section section" id="gallery">
+      <p class="eyebrow">MOMENTS TO REMEMBER</p>
+      <h2>A glimpse of <i>our love</i></h2>
+      <p class="gallery-hint">Our beautiful memories together.</p>
+
+      <div class="gallery-grid">
+        <button class="gallery-item tall" data-full="https://hanchisoe2001-ops.github.io/Wedding-invitation/assets/gallery/wedding-Photo-1.jpg" aria-label="Open wedding photo 1">
+          <img src="https://hanchisoe2001-ops.github.io/Wedding-invitation/assets/gallery/wedding-Photo-1.jpg" alt="Wedding photo 1" loading="lazy">
+          <span>01</span>
+        </button>
+
+        <button class="gallery-item" data-full="https://hanchisoe2001-ops.github.io/Wedding-invitation/assets/gallery/wedding-Photo-2.jpg" aria-label="Open wedding photo 2">
+          <img src="https://hanchisoe2001-ops.github.io/Wedding-invitation/assets/gallery/wedding-Photo-2.jpg" alt="Wedding photo 2" loading="lazy">
+          <span>02</span>
+        </button>
+
+        <button class="gallery-item" data-full="https://hanchisoe2001-ops.github.io/Wedding-invitation/assets/gallery/wedding-Photo-3.jpg" aria-label="Open wedding photo 3">
+          <img src="https://hanchisoe2001-ops.github.io/Wedding-invitation/assets/gallery/wedding-Photo-3.jpg" alt="Wedding photo 3" loading="lazy">
+          <span>03</span>
+        </button>
+
+        <button class="gallery-item tall" data-full="https://hanchisoe2001-ops.github.io/Wedding-invitation/assets/gallery/wedding-Photo-4.jpg" aria-label="Open wedding photo 4">
+          <img src="https://hanchisoe2001-ops.github.io/Wedding-invitation/assets/gallery/wedding-Photo-4.jpg" alt="Wedding photo 4" loading="lazy">
+          <span>04</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="rsvp-section section" id="rsvp">
+      <p class="eyebrow">WE HOPE TO SEE YOU</p>
+      <h2>Kindly <i>RSVP</i></h2>
+      <p class="rsvp-intro">Please let us know if you can join our celebration.</p>
+
+      <form id="rsvpForm" class="rsvp-form">
+        <label for="guestName">YOUR NAME</label>
+        <input type="text" id="guestName" placeholder="Enter your name" required>
+
+        <label for="guestCount">NUMBER OF GUESTS</label>
+        <select id="guestCount">
+          <option value="1">1 Guest</option>
+          <option value="2">2 Guests</option>
+          <option value="3">3 Guests</option>
+          <option value="4">4 Guests</option>
+          <option value="5">5 Guests</option>
+        </select>
+
+        <label for="attendance">WILL YOU ATTEND?</label>
+        <select id="attendance">
+          <option value="Yes, I will attend">Joyfully Accept</option>
+          <option value="Sorry, I cannot attend">Regretfully Decline</option>
+        </select>
+
+        <button type="submit" class="gold-button submit-btn">SEND RSVP ↗</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-logo">Y <span>&</span> E</div>
+    <p>MADE WITH LOVE</p>
+    <p class="footer-names">Yaw Han & Ei Ei Win</p>
+    <small>© 2030 · OUR WEDDING DAY</small>
+  </footer>
+
+  <audio id="weddingMusic" loop preload="none">
+    <source src="assets/wedding-music.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close image">×</button>
+    <button class="lightbox-prev" id="lightboxPrev" aria-label="Previous image">‹</button>
+    <img id="lightboxImage" src="" alt="Selected wedding photo">
+    <button class="lightbox-next" id="lightboxNext" aria-label="Next image">›</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
